@@ -1,2 +1,2 @@
 # GAMEDEV-GameJam2
-Repo containing project for Dark Deception 2
+Repo containing the project for Liar's Deception for Game Jam 2
