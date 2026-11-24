@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using UnityEngine;
 
@@ -12,9 +13,30 @@ public class CrystalManager : MonoBehaviour
     }
 
     // Add prefabs here in the Inspector and tick "Is Fake" per entry.
-    [SerializeField] private CrystalEntry[] crystals;
+    [SerializeField] 
+    private CrystalEntry[] crystals;
+
+    [SerializeField]
+    [Tooltip("Tag attached to crystal prefab")]
+    private string crystalTag;
+
     private readonly System.Collections.Generic.List<Crystal> spawned = new System.Collections.Generic.List<Crystal>();
 
+    public static int crystalCount;
+    public static int crystalConsumed;
+
+
+    // Add events to be observed when active
+    private void OnEnable()
+    {
+        EventManager.CollectedCrystal += HandleCollectedCrystal;
+    }
+
+    // Disable events when disabled or destroyed as common pracitce for events
+    private void OnDisable()
+    {
+        EventManager.CollectedCrystal -= HandleCollectedCrystal;
+    }
 
     void Start()
     {
@@ -25,16 +47,32 @@ public class CrystalManager : MonoBehaviour
                 entry.crystalPrefab.setFake(entry.isFake);
         }
 
+        // Get the crystal count and call event manager to tell crystal UI to update its display
+        crystalCount = GameObject.FindGameObjectsWithTag(crystalTag).Length;
+        EventManager.RaiseUpdatedCrystalCount(crystalCount);
+
+    }
+
+    // Method handles collected crystal by decrementing crystal and calling event manager to update crystal display in monitor
+    private void HandleCollectedCrystal()
+    {
+        if(crystalCount > 0)
+        {
+            crystalCount--;
+            crystalConsumed++;
+        }
+
+        EventManager.RaiseUpdatedCrystalCount(crystalCount);
     }
 
 
-    public void SpawnCrystals()
+    private void SpawnCrystals()
     {
 
     }
 
 
-    public void ClearCrystals()
+    private void ClearCrystals()
     {
         
     }

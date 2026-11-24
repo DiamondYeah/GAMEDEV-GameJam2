@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   health: 1
   isVulnerable: 0
-  baseSpeedMultipler: 5
-  maxVelocity: 10
-  sprintSpeedMultiplier: 10
+  baseSpeedMultipler: 10
+  maxVelocity: 20
+  sprintSpeedMultiplier: 15
   sprintSpeedStamina: 0
   sprintStaminaDrain: 0
   sprintStaminaGain: 0

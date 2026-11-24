@@ -21,6 +21,7 @@ public class Crystal : MonoBehaviour
         {
            Destroy(gameObject);
            Debug.Log("Real Crystal");
+           EventManager.RaiseCollectedCrystal(); // Only update counter if real
         }
 
         //Add fake crystal logic
