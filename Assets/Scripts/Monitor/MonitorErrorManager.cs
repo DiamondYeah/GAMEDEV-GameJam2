@@ -215,6 +215,17 @@ public class MonitorErrorManager : MonoBehaviour
         }
     }
 
+    // Max errors getter/setter for items like the Supercharger (0 = no new errors can appear)
+    public int GetMaxErrors()
+    {
+        return maxErrors;
+    }
+
+    public void SetMaxErrors(int value)
+    {
+        maxErrors = Mathf.Max(0, value);
+    }
+
     // Method breaks the crystal value of monitor by getting a specific error from crystalcountErrors
     private bool IncorrectCrystalValue(MonitorSystem system)
     {
