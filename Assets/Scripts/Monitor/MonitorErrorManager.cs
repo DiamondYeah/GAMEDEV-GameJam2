@@ -9,8 +9,8 @@ public enum MonitorSystem
 {
     CrystalCounter,
     //Minimap,
-    //EnemyLocation,
-    //PlayerPosition,
+    EnemyLocation,
+    PlayerPosition,
     //Alarm
 }
 
@@ -30,7 +30,7 @@ public class CrystalCounterError : SystemError
     [Range(1, 3)]
     public int severity = 1;
 
-    [Space(14)]
+    [Space(10)]
 
     [Header("Availability")]
     [Tooltip("How many crystals player has consumed before error can occur")]
@@ -38,7 +38,6 @@ public class CrystalCounterError : SystemError
     [Tooltip("How many crystals player has consumed before error is blocked from being performede")]
     public int crystalsToBlock = 0;
 
-    [Space(14)]
 
     [Header("Offset")]
     [Tooltip("Minimum offset for wrong crystal count")]
@@ -47,11 +46,65 @@ public class CrystalCounterError : SystemError
     public int maxOffsetCount = 999;
 }
 
+[Serializable]
+public class EnemyLocationError : SystemError
+{
+    public MonitorSystem errorType = MonitorSystem.EnemyLocation;
+
+    [Header("Level")]
+    [Tooltip("Determines severity of error")]
+    [Range(1, 2)]
+    public int severity = 1;
+
+    [Space(10)]
+
+    [Header("Availability")]
+    [Tooltip("How many crystals player has consumed before error can occur")]
+    public int crystalsToUnlock = 1;
+    [Tooltip("How many crystals player has consumed before error is blocked from being performed")]
+    public int crystalsToBlock = 999;
+
+
+    [Header("Offset")]
+    [Tooltip("Minimum offset for wrong enemy position")]
+    public float minOffsetDistance = 1;
+    [Tooltip("Maximum offset for wrong enemy position")]
+    public float maxOffsetDistance = 3;
+}
+
+[Serializable]
+public class PlayerPositionError : SystemError
+{
+    public MonitorSystem errorType = MonitorSystem.PlayerPosition;
+
+    [Header("Level")]
+    [Tooltip("Determines severity of error")]
+    [Range(1, 2)]
+    public int severity = 1;
+
+    [Space(10)]
+
+    [Header("Availability")]
+    [Tooltip("How many crystals player has consumed before error can occur")]
+    public int crystalsToUnlock = 1;
+    [Tooltip("How many crystals player has consumed before error is blocked from being performed")]
+    public int crystalsToBlock = 999;
+
+
+    [Header("Offset")]
+    [Tooltip("Minimum offset for wrong player position")]
+    public float minOffsetDistance = 1;
+    [Tooltip("Maximum offset for wrong player position")]
+    public float maxOffsetDistance = 3;
+}
+
 public class SystemState
 {
+    // Properties to determine whether system is broken, what error it has, and what false value it has
     public bool isBroken { get; private set; }
     public SystemError error { get; private set; }
     public int falseValue { get; private set; }
+    public Vector2 falseOffset { get; private set; }
 
     // Setter method that handles changing of system states to broken
     public void BreakSystem(SystemError error, int falseValue)
@@ -61,12 +114,21 @@ public class SystemState
         this.falseValue = falseValue;
     }
 
+    // Overload: Setter method that handles changing of system states to broken for enemy location
+    public void BreakSystem(SystemError error, Vector2 falseOffset)
+    {
+        isBroken = true;
+        this.error = error;
+        this.falseOffset = falseOffset;
+    }
+
     // Setter method that handles changing of system states to fixed
     public void FixSystem()
     {
         isBroken = false;
         error = null;
         falseValue = 0;
+        falseOffset = Vector2.zero;
     }
 }
 
@@ -83,10 +145,19 @@ public class MonitorErrorManager : MonoBehaviour
     [SerializeField]
     private int maxErrors = 3;
 
+    // Error Settings for each system
     [Space(14)]
     [Header("Crystal Counter Error Settings")]
     [SerializeField]
     private CrystalCounterError[] crystalcountErrors;
+
+    [Header("Enemy Location Error Settings")]
+    [SerializeField]
+    private EnemyLocationError[] enemyLocationErrors;
+
+    [Header("Player Position Error Settings")]
+    [SerializeField]
+    private PlayerPositionError[] playerPositionErrors;
 
     // Singleton Instance of MonitorErrorManager that can be referenced
     public static MonitorErrorManager Instance { get; private set; }
@@ -99,6 +170,7 @@ public class MonitorErrorManager : MonoBehaviour
     // References for time until an error occurs
     private float timeUntilNextError;
     private float currentTime;
+
 
     // Awake is called when loading an instance of a script component. Mainly used for initializing and instantiating objects
     void Awake()
@@ -194,17 +266,17 @@ public class MonitorErrorManager : MonoBehaviour
                 hasSystemBroke = IncorrectCrystalValue(system); 
                 break;
             //case MonitorSystem.Minimap:
-                hasSystemBroke = IncorrectCrystalValue(system);
+                //hasSystemBroke = IncorrectCrystalValue(system);
+                //break;
+            case MonitorSystem.EnemyLocation:
+                hasSystemBroke = IncorrectEnemyLocation(system);
                 break;
-            //case MonitorSystem.EnemyLocation:
-                hasSystemBroke = IncorrectCrystalValue(system);
-                break;
-            //case MonitorSystem.PlayerPosition:
-                hasSystemBroke = IncorrectCrystalValue(system);
+            case MonitorSystem.PlayerPosition:
+                hasSystemBroke = IncorrectPlayerPosition(system);
                 break;
             //case MonitorSystem.Alarm:
-                hasSystemBroke = IncorrectCrystalValue(system);
-                break;
+                //hasSystemBroke = IncorrectCrystalValue(system);
+                //break;
         }
 
         if(hasSystemBroke)
@@ -215,11 +287,12 @@ public class MonitorErrorManager : MonoBehaviour
         }
     }
 
+
     // Method breaks the crystal value of monitor by getting a specific error from crystalcountErrors
     private bool IncorrectCrystalValue(MonitorSystem system)
     {
 
-        Debug.Log("ERROR");
+        Debug.Log("ERROR CHECK: Incorrect Crystal Value");
 
         CrystalCounterError selectedError = null;
         int currentCrystalsConsumed = CrystalManager.crystalConsumed;
@@ -250,7 +323,82 @@ public class MonitorErrorManager : MonoBehaviour
         }
 
         systemStates[system].BreakSystem(selectedError, Random.Range(selectedError.minOffsetCount, selectedError.maxOffsetCount + 1));
+        Debug.Log("SYSTEM BROKEN: Incorrect Crystal Value");
         return true;
     }
 
+    // Method breaks the enemy location of monitor
+    private bool IncorrectEnemyLocation(MonitorSystem system)
+    {
+        Debug.Log("ERROR CHECK: Incorrect Enemy Location");
+        Debug.Log($"[{system}] consumed = {CrystalManager.crystalConsumed}");
+
+        int currentCrystalsConsumed = CrystalManager.crystalConsumed;
+
+        List<EnemyLocationError> errorList = enemyLocationErrors.ToList();
+        EnemyLocationError selectedError = null;
+
+        while (errorList.Count > 0)
+        {
+            int randomIndex = Random.Range(0, errorList.Count);
+            EnemyLocationError error = errorList[randomIndex];
+
+            if (currentCrystalsConsumed >= error.crystalsToUnlock && error.crystalsToBlock > currentCrystalsConsumed)
+            {
+                Debug.Log($"[{system}] selected element unlock={error.crystalsToUnlock}, block={error.crystalsToBlock}");
+                selectedError = error;
+                break;
+            }
+            errorList.RemoveAt(randomIndex);
+        }
+
+        if (selectedError == null) return false;
+
+        // Random direction * random distance
+        Vector2 offset = Random.insideUnitCircle.normalized *
+                         Random.Range(selectedError.minOffsetDistance, selectedError.maxOffsetDistance);
+
+        systemStates[system].BreakSystem(selectedError, offset);
+        Debug.Log("SYSTEM BROKEN: Incorrect Enemy Location");
+
+        return true;
+    }
+
+    // Method breaks the player position of monitor
+    private bool IncorrectPlayerPosition(MonitorSystem system)
+    {
+        Debug.Log("ERROR CHECK: Incorrect Player Position");
+        Debug.Log($"[{system}] consumed = {CrystalManager.crystalConsumed}");
+
+        int currentCrystalsConsumed = CrystalManager.crystalConsumed;
+
+        List<PlayerPositionError> errorList = playerPositionErrors.ToList();
+        PlayerPositionError selectedError = null;
+
+        // Loop through playerPositionErrors randomly until either an error is selected or none apply
+        while (errorList.Count > 0)
+        {
+            int randomIndex = Random.Range(0, errorList.Count);
+            PlayerPositionError error = errorList[randomIndex];
+
+            if (currentCrystalsConsumed >= error.crystalsToUnlock && error.crystalsToBlock > currentCrystalsConsumed)
+            {
+                Debug.Log($"[{system}] selected element unlock={error.crystalsToUnlock}, block={error.crystalsToBlock}");
+                selectedError = error;
+                break;
+            }
+            errorList.RemoveAt(randomIndex);
+        }
+
+        if (selectedError == null) return false;
+
+        // Random direction * random distance
+        Vector2 offset = Random.insideUnitCircle.normalized *
+                         Random.Range(selectedError.minOffsetDistance, selectedError.maxOffsetDistance);
+
+        systemStates[system].BreakSystem(selectedError, offset);
+        Debug.Log("SYSTEM BROKEN: Incorrect Player Position");
+
+        return true;
+    }
 }

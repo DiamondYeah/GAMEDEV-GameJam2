@@ -26,6 +26,13 @@ public class CrystalManager : MonoBehaviour
     public static int crystalConsumed;
 
 
+    // Sets the valye for crystalConsumed and crystalCount to 0 when the game starts
+    private void Awake()
+    {
+        crystalConsumed = 0;
+        crystalCount = 0;
+    }
+
     // Add events to be observed when active
     private void OnEnable()
     {
@@ -85,4 +92,12 @@ public class CrystalManager : MonoBehaviour
         
     }
 
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    // Reset static variables when the game is reloaded in the editor
+    private static void ResetStatics()
+    {
+        crystalConsumed = 0;
+        crystalCount = 0;
+    }
 }
