@@ -26,8 +26,10 @@ public class enemyMovement : MonoBehaviour
     void Update()
     {
         distance = Vector3.Distance(alertTarget.position, transform.position);
-        
-        if (distance <= 15 || alertLevel == 1)
+
+        bool alarmActive = MonitorErrorManager.Instance != null && MonitorErrorManager.Instance.GetState(MonitorSystem.Alarm).isBroken;
+
+        if (distance <= 15 || alertLevel == 1 || alarmActive)
         {
             Debug.Log("Player Detected");
             agent.SetDestination(alertTarget.position);

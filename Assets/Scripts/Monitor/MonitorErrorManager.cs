@@ -2,16 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public enum MonitorSystem
 {
     CrystalCounter,
-    //Minimap,
+    Minimap,
     EnemyLocation,
     PlayerPosition,
-    //Alarm
+    Alarm
 }
 
 [Serializable]
@@ -98,6 +99,30 @@ public class PlayerPositionError : SystemError
     public float maxOffsetDistance = 3;
 }
 
+[Serializable]
+public class MinimapError: SystemError
+{
+    public MonitorSystem errorType = MonitorSystem.Minimap;
+
+    [Header("Availability")]
+    [Tooltip("How many crystals player has consumed before error can occur")]
+    public int crystalsToUnlock = 6;
+    [Tooltip("How many crystals player has consumed before error is blocked from being performede")]
+    public int crystalsToBlock = 999;
+}
+
+[Serializable]
+public class AlarmError : SystemError
+{
+    public MonitorSystem errorType = MonitorSystem.Alarm;
+
+    [Header("Availability")]
+    [Tooltip("How many crystals player has consumed before error can occur")]
+    public int crystalsToUnlock = 0;
+    [Tooltip("How many crystals player has consumed before error is blocked from being performed")]
+    public int crystalsToBlock = 999;
+}
+
 public class SystemState
 {
     // Properties to determine whether system is broken, what error it has, and what false value it has
@@ -107,6 +132,13 @@ public class SystemState
     public Vector2 falseOffset { get; private set; }
 
     // Setter method that handles changing of system states to broken
+    public void BreakSystem(SystemError error)
+    {
+        isBroken = true;
+        this.error = error;
+    }
+
+    // Overload: Setter method that handles changing of system states to broken for crystal counter
     public void BreakSystem(SystemError error, int falseValue)
     {
         isBroken = true;
@@ -114,7 +146,7 @@ public class SystemState
         this.falseValue = falseValue;
     }
 
-    // Overload: Setter method that handles changing of system states to broken for enemy location
+    // Overload: Setter method that handles changing of system states to broken for enemy/player location
     public void BreakSystem(SystemError error, Vector2 falseOffset)
     {
         isBroken = true;
@@ -158,6 +190,15 @@ public class MonitorErrorManager : MonoBehaviour
     [Header("Player Position Error Settings")]
     [SerializeField]
     private PlayerPositionError[] playerPositionErrors;
+
+    [Header("Minimap Error Settings")]
+    [SerializeField]
+    private MinimapError[] minimapErrors;
+
+    [Header("Alarm Error Settings")]
+    [SerializeField]
+    private AlarmError[] alarmErrors;
+
 
     // Singleton Instance of MonitorErrorManager that can be referenced
     public static MonitorErrorManager Instance { get; private set; }
@@ -263,20 +304,20 @@ public class MonitorErrorManager : MonoBehaviour
         switch(system)
         {
             case MonitorSystem.CrystalCounter:
-                hasSystemBroke = IncorrectCrystalValue(system); 
+                hasSystemBroke = IncorrectCrystalValue(system);
                 break;
-            //case MonitorSystem.Minimap:
-                //hasSystemBroke = IncorrectCrystalValue(system);
-                //break;
+            case MonitorSystem.Minimap:
+                hasSystemBroke = MinimapBroken(system);
+                break;
             case MonitorSystem.EnemyLocation:
                 hasSystemBroke = IncorrectEnemyLocation(system);
                 break;
             case MonitorSystem.PlayerPosition:
                 hasSystemBroke = IncorrectPlayerPosition(system);
                 break;
-            //case MonitorSystem.Alarm:
-                //hasSystemBroke = IncorrectCrystalValue(system);
-                //break;
+            case MonitorSystem.Alarm:
+                hasSystemBroke = AlarmActivated(system);
+                break;
         }
 
         if(hasSystemBroke)
@@ -293,6 +334,7 @@ public class MonitorErrorManager : MonoBehaviour
     {
 
         Debug.Log("ERROR CHECK: Incorrect Crystal Value");
+        Debug.Log($"[{system}] consumed = {CrystalManager.crystalConsumed}");
 
         CrystalCounterError selectedError = null;
         int currentCrystalsConsumed = CrystalManager.crystalConsumed;
@@ -398,7 +440,67 @@ public class MonitorErrorManager : MonoBehaviour
 
         systemStates[system].BreakSystem(selectedError, offset);
         Debug.Log("SYSTEM BROKEN: Incorrect Player Position");
+        return true;
+    }
 
+    // Method breaks the minimap of monitor
+    private bool MinimapBroken(MonitorSystem system)
+    {
+        Debug.Log("ERROR CHECK: Minimap Broken");
+        Debug.Log($"[{system}] consumed = {CrystalManager.crystalConsumed}");
+
+        int currentCrystalsConsumed = CrystalManager.crystalConsumed;
+
+        List<MinimapError> errorList = minimapErrors.ToList();
+        MinimapError selectedError = null;
+
+        while (errorList.Count > 0)
+        {
+            int randomIndex = Random.Range(0, errorList.Count);
+            MinimapError error = errorList[randomIndex];
+
+            if (currentCrystalsConsumed >= error.crystalsToUnlock && error.crystalsToBlock > currentCrystalsConsumed)
+            {
+                selectedError = error;
+                break;
+            }
+            errorList.RemoveAt(randomIndex);
+        }
+
+        if (selectedError == null) return false;
+
+        systemStates[system].BreakSystem(selectedError);
+        Debug.Log("SYSTEM BROKEN: Minimap Broken");
+        return true;
+    }
+
+    // Method causes activates the alarm system
+    private bool AlarmActivated(MonitorSystem system)
+    {
+        Debug.Log("ERROR CHECK: Alarm Activated");
+        Debug.Log($"[{system}] consumed = {CrystalManager.crystalConsumed}");
+
+        int currentCrystalsConsumed = CrystalManager.crystalConsumed;
+
+        List<AlarmError> errorList = alarmErrors.ToList();
+        AlarmError selectedError = null;
+
+        while (errorList.Count > 0)
+        {
+            int randomIndex = Random.Range(0, errorList.Count);
+            AlarmError error = errorList[randomIndex];
+            if (currentCrystalsConsumed >= error.crystalsToUnlock && error.crystalsToBlock > currentCrystalsConsumed)
+            {
+                selectedError = error;
+                break;
+            }
+            errorList.RemoveAt(randomIndex);
+        }
+
+        if (selectedError == null) return false;
+
+        systemStates[system].BreakSystem(selectedError);
+        Debug.Log("SYSTEM BROKEN: Alarm Activated");
         return true;
     }
 }
