@@ -3,17 +3,16 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PlayerStats", menuName = "Scriptable Objects/PlayerStats")]
 public class PlayerStats : ScriptableObject
 {
-    [Space(10)]
     [Header("Player Health")]
     public float health;
     public bool isVulnerable;
 
-    [Space(10)]
+    [Space(14)]
     [Header("Player Horizontal Movement Settings")]
     public float baseSpeedMultipler;
     public float maxVelocity;
 
-    [Space(10)]
+    [Space(14)]
     [Header("Player Sprint Settings")]
     public float sprintSpeedMultiplier;
     public float sprintSpeedStamina;

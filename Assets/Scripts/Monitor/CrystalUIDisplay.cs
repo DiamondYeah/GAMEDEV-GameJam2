@@ -50,10 +50,8 @@ public class CrystalUIDisplay : MonoBehaviour
     // Method updates crystal count by updating text by whatever count is passed in the parameter
     private void UpdateCrystalCountUI(int count)
     {
-
-        Debug.Log(count);
         // CHeck whether current system state within MonitorErrorManager is broken. If so, show a broken version and show correct version if not
-        SystemState state = MonitorErrorManager.Instance.GetState(MonitorSystem.CrystalCounter);
-        crystalUIText.text = state != null && state.isBroken ? (count + state.falseValue).ToString() : count.ToString();
+        SystemState state = MonitorErrorManager.Instance != null ? MonitorErrorManager.Instance.GetState(MonitorSystem.CrystalCounter) : null;
+        crystalUIText.text = (state != null && state.isBroken) ? (count + state.falseValue).ToString() : count.ToString();
     }
 }

@@ -13,7 +13,7 @@ public class CrystalManager : MonoBehaviour
     }
 
     // Add prefabs here in the Inspector and tick "Is Fake" per entry.
-    [SerializeField] 
+    [SerializeField]
     private CrystalEntry[] crystals;
 
     [SerializeField]
@@ -25,6 +25,13 @@ public class CrystalManager : MonoBehaviour
     public static int crystalCount;
     public static int crystalConsumed;
 
+
+    // Sets the valye for crystalConsumed and crystalCount to 0 when the game starts
+    private void Awake()
+    {
+        crystalConsumed = 0;
+        crystalCount = 0;
+    }
 
     // Add events to be observed when active
     private void OnEnable()
@@ -56,7 +63,7 @@ public class CrystalManager : MonoBehaviour
     // Method handles collected crystal by decrementing crystal and calling event manager to update crystal display in monitor
     private void HandleCollectedCrystal()
     {
-        if(crystalCount > 0)
+        if (crystalCount > 0)
         {
             crystalCount--;
             crystalConsumed++;
@@ -74,7 +81,7 @@ public class CrystalManager : MonoBehaviour
 
     private void ClearCrystals()
     {
-        
+
     }
 
     //Add what makes crystal logic fake by specifying what should make it fake
@@ -82,7 +89,15 @@ public class CrystalManager : MonoBehaviour
     {
         if (crystals == null || index < 0 || index >= crystals.Length) return;
         crystals[index].isFake = value;
-        
+
     }
 
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    // Reset static variables when the game is reloaded in the editor
+    private static void ResetStatics()
+    {
+        crystalConsumed = 0;
+        crystalCount = 0;
+    }
 }

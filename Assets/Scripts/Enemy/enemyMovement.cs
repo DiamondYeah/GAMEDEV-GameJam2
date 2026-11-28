@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 public class enemyMovement : MonoBehaviour
-{   
+{
     public Transform alertTarget;
     private NavMeshAgent agent;
     private float distance;
@@ -26,15 +26,17 @@ public class enemyMovement : MonoBehaviour
     void Update()
     {
         distance = Vector3.Distance(alertTarget.position, transform.position);
-        
-        if (distance <= 15 || alertLevel == 1)
+
+        bool alarmActive = MonitorErrorManager.Instance != null && MonitorErrorManager.Instance.GetState(MonitorSystem.Alarm).isBroken;
+
+        if (distance <= 15 || alertLevel == 1 || alarmActive)
         {
             Debug.Log("Player Detected");
             agent.SetDestination(alertTarget.position);
         }
         else
         {
-            if(Vector3.Distance(transform.position, passiveTarget) < 3f)
+            if (Vector3.Distance(transform.position, passiveTarget) < 3f)
             {
                 TryGetRandomPoint(out passiveTarget);
             }
@@ -70,7 +72,7 @@ public class enemyMovement : MonoBehaviour
         result = center;
         return false;
     }
-       
+
     IEnumerator alertDuration()
     {
         yield return new WaitForSeconds(10f);

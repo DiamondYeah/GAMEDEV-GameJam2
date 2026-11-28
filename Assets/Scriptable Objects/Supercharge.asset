@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e83d0a1183137c44aacc90e3b61b4e2b, type: 3}
+  m_Name: Supercharge
+  m_EditorClassIdentifier: Assembly-CSharp::ItemStats
+  itemName: Super Charge
+  itemImage: {fileID: 21300000, guid: 43b7141b898c2b54f8caed786340437e, type: 3}
+  itemPrefab: {fileID: 341347021844108273, guid: 4f058cc5214e37f47af9d9359c90d709, type: 3}

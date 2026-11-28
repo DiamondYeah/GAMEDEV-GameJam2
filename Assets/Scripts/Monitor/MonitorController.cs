@@ -53,6 +53,7 @@ public class MonitorController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        ChangeFocus(false);
         SetCurrentState(MonitorState.Online);
     }
 
@@ -95,7 +96,6 @@ public class MonitorController : MonoBehaviour
     // Method toggles focus whenever method is called. Also changes cursor visibility and lock state depending if focused on monitor or not
     private void ChangeFocus(bool isFocus)
     {
- 
         isFocused = isFocus;
         Cursor.visible = isFocused;
         Cursor.lockState = isFocused ? CursorLockMode.None : CursorLockMode.Locked;

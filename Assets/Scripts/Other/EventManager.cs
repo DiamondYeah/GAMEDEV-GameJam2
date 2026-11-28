@@ -15,6 +15,13 @@ public class EventManager : MonoBehaviour
     public static Action SwitchedMonitorView;
     public static Action<bool> SwitchedFocusMode;
 
+    // Inventory Events
+    public static Action UsedPickableItem;
+    public static Action UpdatedPlayerInventory;
+
+    // Game Events
+    public static Action GameWasPaused;
+    public static Action GameWasUnpaused;
 
 
     // Crystal Events Functions
@@ -29,5 +36,12 @@ public class EventManager : MonoBehaviour
     public static void RaiseSwitchedMonitorView() => SwitchedMonitorView?.Invoke();
     public static void RaiseSwitchedFocusMode(bool isFocused) => SwitchedFocusMode?.Invoke(isFocused);
 
+    // Inventory Events Functions
+    public static void RaiseUsedPickableItem() => UsedPickableItem?.Invoke();
+    public static void RaiseUpdatedPlayerInventory() => UpdatedPlayerInventory?.Invoke();
+
+    // Game Events Functions
+    public static void RaiseGameWasPaused() => GameWasPaused?.Invoke();
+    public static void RaiseGameWasUnpaused() => GameWasUnpaused?.Invoke();
 
 }
