@@ -92,12 +92,14 @@ public class PauseMenuUI : MonoBehaviour
 
     public void RestartLevel()
     {
+        isPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void ReturnToMenu()
     {
+        isPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(menuSceneName);
     }

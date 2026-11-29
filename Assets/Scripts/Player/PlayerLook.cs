@@ -28,7 +28,7 @@ public class PlayerLook : MonoBehaviour
     // Disable events when disabled or destroyed as common pracitce for events
     private void OnDisable()
     {
-        EventManager.SwitchedFocusMode += HandleFocusChange;
+        EventManager.SwitchedFocusMode -= HandleFocusChange;
     }
 
     // Method changes position of monitor relative to player depending on whether isFocused bool is true or not
@@ -40,9 +40,12 @@ public class PlayerLook : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (isFocused)
+        if (isFocused || Time.timeScale == 0f)
         {
             return;
+        }
+        if (Mouse.current == null) { 
+            return;  
         }
 
         mouseInput = Mouse.current.delta.ReadValue(); // Gets mouse's current values
