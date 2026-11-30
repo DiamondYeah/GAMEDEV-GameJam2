@@ -80,6 +80,11 @@ public class PlayerInventory : MonoBehaviour
         // If no empty slot was found, overwrite the active item currently held by dropping active item
         if(targetIndex == -1)
         {
+            if(activeItemIndex < 0)
+            {
+                activeItemIndex = 0;
+            }
+
             RemoveItemFromInventory();
             targetIndex = activeItemIndex;
         }
