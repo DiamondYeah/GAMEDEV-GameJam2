@@ -14,3 +14,5 @@ Focus Monitor Screen - F
 Interact - E
 Select Item - 1,2  
 Use Item - LMB
+
+## [Technical Document](https://canva.link/rkz6m5wproywuj1)
