@@ -140926,6 +140926,10 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4294967295
       objectReference: {fileID: 0}
+    - target: {fileID: 8355485131543309230, guid: e2fd90c9d279bfa4e8d6d392759651b8, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 566.6915
+      objectReference: {fileID: 0}
     - target: {fileID: 8545583017619798377, guid: e2fd90c9d279bfa4e8d6d392759651b8, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
