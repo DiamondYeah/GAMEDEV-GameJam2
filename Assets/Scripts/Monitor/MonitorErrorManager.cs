@@ -283,6 +283,12 @@ public class MonitorErrorManager : MonoBehaviour
             brokenSystems.Remove(system);
 
             EventManager.RaiseFixedSystemError(system, systemStates[system]); // Raise event for system fixed
+
+            /// If system is of Alarm type, then raise that it was fixed to disable alarm sound
+            if (system == MonitorSystem.Alarm)
+            {
+                EventManager.RaiseFixedAlarmError();
+            }
         }
 
     }

@@ -16,11 +16,12 @@ public class EventManager : MonoBehaviour
     public static Action<MonitorSystem, SystemState> EncounteredSystemError;
     public static Action<MonitorSystem, SystemState> FixedSystemError;
     public static Action AlarmActivated;
-    public static Action DiagnosedSystems;
+    public static Action FixedAlarmError;
 
     // Monitor Events
     public static Action SwitchedMonitorView;
     public static Action<bool> SwitchedFocusMode;
+    public static Action DiagnosedSystems;
 
     // Item and Inventory Events
     public static Action<AudioStats> UsedPickableItem;
@@ -45,11 +46,12 @@ public class EventManager : MonoBehaviour
     // Error Events Functions
     public static void RaiseEncounteredSystemError(MonitorSystem system, SystemState state) => EncounteredSystemError?.Invoke(system, state);
     public static void RaiseFixedSystemError(MonitorSystem system, SystemState state) => FixedSystemError?.Invoke(system, state);
+    public static void RaiseAlarmActivated() => AlarmActivated?.Invoke();
+    public static void RaiseFixedAlarmError() => FixedAlarmError?.Invoke(); 
 
     // Monitor Events Functions
     public static void RaiseSwitchedMonitorView() => SwitchedMonitorView?.Invoke();
     public static void RaiseSwitchedFocusMode(bool isFocused) => SwitchedFocusMode?.Invoke(isFocused);
-    public static void RaiseAlarmActivated() => AlarmActivated?.Invoke();
     public static void RaiseDiagnosedSystems() => DiagnosedSystems?.Invoke();
 
     // Inventory Events Functions

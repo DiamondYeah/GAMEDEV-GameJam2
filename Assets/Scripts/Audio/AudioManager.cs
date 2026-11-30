@@ -68,6 +68,7 @@ public class AudioManager : MonoBehaviour
         EventManager.LostPlayerLocation += () => PlayBackgroundAudio(audioClips[PossibleAudios.BackgroundMusic], audioPlayers[PossibleSources.Background]);
         EventManager.StunnedEnemy += () => PlayAudio(audioClips[PossibleAudios.Stun], audioPlayers[PossibleSources.Enemy]);
         EventManager.AlarmActivated += () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], false);
+        EventManager.FixedAlarmError += () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], true);
         EventManager.DiagnosedSystems += () => PlayAudio(audioClips[PossibleAudios.Diagnosed], audioPlayers[PossibleSources.Monitor]);
     }
 
@@ -79,6 +80,9 @@ public class AudioManager : MonoBehaviour
         EventManager.FoundPlayerLocation -= () => { PlayAudio(audioClips[PossibleAudios.Alerted], audioPlayers[PossibleSources.Enemy]);
                                                     PlayBackgroundAudio(audioClips[PossibleAudios.ChaseMusic], audioPlayers[PossibleSources.Background]); };
         EventManager.LostPlayerLocation -= () => PlayBackgroundAudio(audioClips[PossibleAudios.BackgroundMusic], audioPlayers[PossibleSources.Background]);
+        EventManager.StunnedEnemy -= () => PlayAudio(audioClips[PossibleAudios.Stun], audioPlayers[PossibleSources.Enemy]);
+        EventManager.AlarmActivated -= () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], false);
+        EventManager.FixedAlarmError -= () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], true);
         EventManager.DiagnosedSystems -= () => PlayAudio(audioClips[PossibleAudios.Diagnosed], audioPlayers[PossibleSources.Monitor]);
     }
 

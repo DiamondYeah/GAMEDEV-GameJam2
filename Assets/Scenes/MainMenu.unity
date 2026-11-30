@@ -5075,7 +5075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ed667f71357dbf42b63c8cab5836177, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuUI
-  levelSceneName: SampleScene
+  levelSceneName: MainGame
 --- !u!1 &1511346941
 GameObject:
   m_ObjectHideFlags: 0
