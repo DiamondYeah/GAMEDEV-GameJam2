@@ -27094,7 +27094,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &121101294
 Transform:
   m_ObjectHideFlags: 0
@@ -140964,6 +140964,10 @@ PrefabInstance:
     - target: {fileID: 8336945689227963566, guid: e2fd90c9d279bfa4e8d6d392759651b8, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355485131543309230, guid: e2fd90c9d279bfa4e8d6d392759651b8, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 566.6915
       objectReference: {fileID: 0}
     - target: {fileID: 8545583017619798377, guid: e2fd90c9d279bfa4e8d6d392759651b8, type: 3}
       propertyPath: m_Pivot.x
@@ -347079,7 +347083,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1961211810
 Transform:
   m_ObjectHideFlags: 0
