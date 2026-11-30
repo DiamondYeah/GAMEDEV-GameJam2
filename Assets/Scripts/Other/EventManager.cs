@@ -6,11 +6,13 @@ public class EventManager : MonoBehaviour
     // Crystal Events
     public static Action CollectedCrystal;
     public static Action<int> UpdatedCrystalCount;
+    public static Action CollectedAllCrystals;
 
     // Enemy Events
     public static Action FoundPlayerLocation;
     public static Action LostPlayerLocation;
     public static Action StunnedEnemy;
+    public static Action CaughtPlayer;
 
     // Error Events
     public static Action<MonitorSystem, SystemState> EncounteredSystemError;
@@ -37,11 +39,13 @@ public class EventManager : MonoBehaviour
     // Crystal Events Functions
     public static void RaiseCollectedCrystal() => CollectedCrystal?.Invoke();
     public static void RaiseUpdatedCrystalCount(int count) => UpdatedCrystalCount?.Invoke(count);
+    public static void RaiseCollectedAllCrystals() => CollectedAllCrystals?.Invoke();
 
     // Enemy Events Functions
     public static void RaiseFoundPlayerLocation() => FoundPlayerLocation?.Invoke();
     public static void RaiseLostPlayerLocation() => LostPlayerLocation?.Invoke();
     public static void RaiseStunnedEnemy() => StunnedEnemy?.Invoke();
+    public static void RaiseCaughtPlayer() => CaughtPlayer?.Invoke();
 
     // Error Events Functions
     public static void RaiseEncounteredSystemError(MonitorSystem system, SystemState state) => EncounteredSystemError?.Invoke(system, state);

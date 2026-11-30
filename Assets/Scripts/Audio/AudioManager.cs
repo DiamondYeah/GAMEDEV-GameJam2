@@ -14,7 +14,8 @@ public class AudioManager : MonoBehaviour
         Pickup,
         Stun,
         Alarm,
-        Diagnosed
+        Diagnosed,
+        Caught,
     }
 
     // List of possible source types
@@ -70,6 +71,7 @@ public class AudioManager : MonoBehaviour
         EventManager.AlarmActivated += () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], false);
         EventManager.FixedAlarmError += () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], true);
         EventManager.DiagnosedSystems += () => PlayAudio(audioClips[PossibleAudios.Diagnosed], audioPlayers[PossibleSources.Monitor]);
+        EventManager.CaughtPlayer += () => PlayAudio(audioClips[PossibleAudios.Caught], audioPlayers[PossibleSources.Enemy]);
     }
 
     // Disable events when disabled or destroyed as common pracitce for events
@@ -84,6 +86,7 @@ public class AudioManager : MonoBehaviour
         EventManager.AlarmActivated -= () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], false);
         EventManager.FixedAlarmError -= () => PlayStoppableAudio(audioClips[PossibleAudios.Alarm], audioPlayers[PossibleSources.Alarm], true);
         EventManager.DiagnosedSystems -= () => PlayAudio(audioClips[PossibleAudios.Diagnosed], audioPlayers[PossibleSources.Monitor]);
+        EventManager.CaughtPlayer -= () => PlayAudio(audioClips[PossibleAudios.Caught], audioPlayers[PossibleSources.Enemy]);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

@@ -63,25 +63,17 @@ public class CrystalManager : MonoBehaviour
     // Method handles collected crystal by decrementing crystal and calling event manager to update crystal display in monitor
     private void HandleCollectedCrystal()
     {
-        if (crystalCount > 0)
+
+        crystalCount--;
+        crystalConsumed++;
+            
+        // Raise Event once all crystals have been collected
+        if(crystalCount == 0)
         {
-            crystalCount--;
-            crystalConsumed++;
+            EventManager.RaiseCollectedAllCrystals();
         }
 
         EventManager.RaiseUpdatedCrystalCount(crystalCount);
-    }
-
-
-    private void SpawnCrystals()
-    {
-
-    }
-
-
-    private void ClearCrystals()
-    {
-
     }
 
     //Add what makes crystal logic fake by specifying what should make it fake

@@ -30,6 +30,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        rb = gameObject.GetComponent<Rigidbody>();
         movementScript = GetComponent<PlayerMovementController>();
         isMovementEnabled = true;
         movementScript.enabled = isMovementEnabled;
@@ -49,12 +50,14 @@ public class PlayerController : MonoBehaviour
     }
 
     // Method enables and disables movement script when called
-    private void ToggleMovement()
+    public void ToggleMovement()
     {
         isMovementEnabled = !isMovementEnabled;
         movementScript.enabled = isMovementEnabled;
+
+        if (!movementScript.enabled)
+        {
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+        }
     }
-
-
-
 }

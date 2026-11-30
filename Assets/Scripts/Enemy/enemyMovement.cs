@@ -34,8 +34,12 @@ public class enemyMovement : MonoBehaviour
 
         if (distance <= 15 || alertLevel == 1 || alarmActive)
         {
-            Debug.Log("Player Detected");
-            agent.SetDestination(alertTarget.position);
+
+            if(agent.enabled)
+            {
+                agent.SetDestination(alertTarget.position);
+            }
+
 
             if (!hasDetectedPlayer)
             { 
@@ -50,7 +54,11 @@ public class enemyMovement : MonoBehaviour
             {
                 TryGetRandomPoint(out passiveTarget);
             }
-            agent.SetDestination(passiveTarget);
+
+            if (agent.enabled)
+            {
+                agent.SetDestination(passiveTarget);
+            }
 
             if (hasDetectedPlayer)
             {
