@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -52,11 +53,22 @@ public class Pickable : MonoBehaviour
 
     public void OnDropped()
     {
+
+
         IsHeld = false;
         gameObject.SetActive(true);
 
         transform.SetParent(null);
         foreach (var c in colliders) c.enabled = true;
         rb.isKinematic = false;
+    }
+
+    public void UseItem()
+    {
+        // Call event manager to play audio before removing
+        EventManager.RaiseUsedPickableItem(itemStats.audioClip);
+
+        EventManager.RaiseConsumedItem();
+        Destroy(gameObject);
     }
 }

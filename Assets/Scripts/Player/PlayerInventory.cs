@@ -43,7 +43,7 @@ public class PlayerInventory : MonoBehaviour
     // Add events to be observed when active
     private void OnEnable()
     {
-        EventManager.UsedPickableItem += RemoveItemFromInventory;
+        EventManager.ConsumedItem += RemoveItemFromInventory;
 
         swap1Action.performed += PerformSwap1;
         swap2Action.performed += PerformSwap2;
@@ -53,7 +53,7 @@ public class PlayerInventory : MonoBehaviour
     // Disable events when disabled or destroyed as common pracitce for events
     private void OnDisable()
     {
-        EventManager.UsedPickableItem -= RemoveItemFromInventory;
+        EventManager.ConsumedItem -= RemoveItemFromInventory;
  
         swap1Action.performed -= PerformSwap1;
         swap2Action.performed -= PerformSwap2;
@@ -89,7 +89,8 @@ public class PlayerInventory : MonoBehaviour
         heldItems[targetIndex] = item;
         item.OnPickedUp(heldItemTransform);
 
-        // Call function to show equipped item
+        // Raise event for audio and call method to show equipped item
+        EventManager.RaisePickedUpItem();
         EquipItem();
     }
 

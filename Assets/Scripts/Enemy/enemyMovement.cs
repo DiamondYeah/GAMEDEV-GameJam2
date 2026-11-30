@@ -13,6 +13,9 @@ public class enemyMovement : MonoBehaviour
     public float maxRadius = 8f;
     public float sampleDistance = 2f;
     public int maxAttempts = 15;
+
+    private bool hasDetectedPlayer = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,6 +36,13 @@ public class enemyMovement : MonoBehaviour
         {
             Debug.Log("Player Detected");
             agent.SetDestination(alertTarget.position);
+
+            if (!hasDetectedPlayer)
+            { 
+                EventManager.RaiseFoundPlayerLocation();
+                hasDetectedPlayer = true;
+            }
+
         }
         else
         {
@@ -41,6 +51,13 @@ public class enemyMovement : MonoBehaviour
                 TryGetRandomPoint(out passiveTarget);
             }
             agent.SetDestination(passiveTarget);
+
+            if (hasDetectedPlayer)
+            {
+                EventManager.RaiseLostPlayerLocation();
+                hasDetectedPlayer = false;
+            }
+
         }
     }
 

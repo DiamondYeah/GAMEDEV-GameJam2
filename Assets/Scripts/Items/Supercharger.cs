@@ -65,8 +65,7 @@ public class SuperchargerItem : MonoBehaviour
 
         if (destroyAfterUse)
         {
-            EventManager.RaiseUsedPickableItem();
-            Destroy(gameObject);
+            pickable.UseItem();
         }
 
     }

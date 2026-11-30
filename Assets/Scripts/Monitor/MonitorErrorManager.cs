@@ -510,6 +510,7 @@ public class MonitorErrorManager : MonoBehaviour
 
         systemStates[system].BreakSystem(selectedError);
         Debug.Log("SYSTEM BROKEN: Alarm Activated");
+        EventManager.RaiseAlarmActivated();
         return true;
     }
 }

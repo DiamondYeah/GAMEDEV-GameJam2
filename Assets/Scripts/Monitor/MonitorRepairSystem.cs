@@ -91,6 +91,7 @@ public class MonitorRepairSystem : MonoBehaviour
 
         yield return null;
 
+        EventManager.RaiseDiagnosedSystems();
         controller.SetCurrentState(MonitorState.Online);
     }
 }

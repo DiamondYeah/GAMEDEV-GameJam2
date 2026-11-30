@@ -75,8 +75,7 @@ public class Quickfix : MonoBehaviour
 
         if (destroyAfterUse)
         {
-            EventManager.RaiseUsedPickableItem();
-            Destroy(gameObject);
+            pickable.UseItem();
         }
 
     }

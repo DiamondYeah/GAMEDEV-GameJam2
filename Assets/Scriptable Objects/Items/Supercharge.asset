@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Supercharge
   m_EditorClassIdentifier: Assembly-CSharp::ItemStats
   itemName: Super Charge
+  audioClip: {fileID: 11400000, guid: e3c61c28b816bc9409e195420a40307e, type: 2}
   itemImage: {fileID: 21300000, guid: 43b7141b898c2b54f8caed786340437e, type: 3}
   itemPrefab: {fileID: 341347021844108273, guid: 4f058cc5214e37f47af9d9359c90d709, type: 3}

@@ -9,28 +9,13 @@ public class Crystal : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("Player") && !isFake)
         {
-           Destroy(gameObject);
-           Debug.Log("Real Crystal");
            EventManager.RaiseCollectedCrystal(); // Only update counter if real
-        }
-
-        //Add fake crystal logic
-        else if(other.CompareTag("Player") && isFake)
-        {
            Destroy(gameObject);
-           Debug.Log("Fake Crystal!!");
-        }
-            
+        }            
     }
 
     public void setFake(bool value)

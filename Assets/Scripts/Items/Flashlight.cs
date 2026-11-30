@@ -45,8 +45,7 @@ public class Flashlight : MonoBehaviour
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             TryStun();
-            EventManager.RaiseUsedPickableItem();
-            Destroy(gameObject);
+            pickable.UseItem();
         }
     }
 

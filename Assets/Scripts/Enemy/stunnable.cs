@@ -33,6 +33,8 @@ public class Stunnable : MonoBehaviour
 
     private IEnumerator StunRoutine(float duration)
     {
+        EventManager.RaiseStunnedEnemy();
+
         SetStunned(true);
         yield return new WaitForSeconds(duration);
         SetStunned(false);
