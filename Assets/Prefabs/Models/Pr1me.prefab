@@ -3928,8 +3928,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyDrink
   player: {fileID: 0}
-  speedMultiplier: 1.5
-  duration: 10
+  speedMultiplier: 2
+  duration: 15
   useOnRightClickWhenHeld: 1
   destroyAfterUse: 1
 --- !u!1 &8659113185627155672

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ChaseMusic
   m_EditorClassIdentifier: Assembly-CSharp::AudioStats
   audioName: Chase Music
-  audio: {fileID: 8300000, guid: 2adc120544320cb47b607a0e4c9fb6ad, type: 3}
+  audio: {fileID: 8300000, guid: ff600550ae8bca94fa7252600063b44f, type: 3}
   minPitchVarience: 1
   maxPitchVarience: 1
-  minVolumeVarience: 1
-  maxVolumeVarience: 1
+  minVolumeVarience: 0.7
+  maxVolumeVarience: 0.7
   maxSoundDistance: 40
   isLooping: 1

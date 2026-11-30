@@ -39317,8 +39317,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Flashlight
   spotLight: {fileID: 871029947173206653}
   playerCamera: {fileID: 0}
-  stunDuration: 3
-  stunRange: 15
+  stunDuration: 3.5
+  stunRange: 20
   raycastMask:
     serializedVersion: 2
     m_Bits: 4294967295

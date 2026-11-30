@@ -658,7 +658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b92669a7c3611e74092a5e61046eb851, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuperchargerItem
-  duration: 3
+  duration: 20
   repairSystem: {fileID: 0}
   useOnRightClickWhenHeld: 1
   destroyAfterUse: 1

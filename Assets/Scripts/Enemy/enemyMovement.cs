@@ -13,6 +13,7 @@ public class enemyMovement : MonoBehaviour
     public float maxRadius = 8f;
     public float sampleDistance = 2f;
     public int maxAttempts = 15;
+    public float playerDetectionRange = 22f;
 
     private bool hasDetectedPlayer = false;
 
@@ -32,7 +33,7 @@ public class enemyMovement : MonoBehaviour
 
         bool alarmActive = MonitorErrorManager.Instance != null && MonitorErrorManager.Instance.GetState(MonitorSystem.Alarm).isBroken;
 
-        if (distance <= 15 || alertLevel == 1 || alarmActive)
+        if (distance <= playerDetectionRange || alertLevel == 1 || alarmActive)
         {
 
             if(agent.enabled)
