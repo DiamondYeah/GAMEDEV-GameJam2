@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1335da8617a913b428a0a9ddbe6a66c8, type: 3}
+  m_Name: Flashlight
+  m_EditorClassIdentifier: Assembly-CSharp::AudioStats
+  audioName: Flashlight
+  audio: {fileID: 8300000, guid: b680ad28fd93e1e46959e8117729a9c7, type: 3}
+  minPitchVarience: 0.85
+  maxPitchVarience: 1
+  minVolumeVarience: 0.8
+  maxVolumeVarience: 1
+  maxSoundDistance: 10
+  isLooping: 0

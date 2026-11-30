@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1335da8617a913b428a0a9ddbe6a66c8, type: 3}
+  m_Name: CrystalCollect
+  m_EditorClassIdentifier: Assembly-CSharp::AudioStats
+  audioName: Crystal Collect
+  audio: {fileID: 8300000, guid: 7b790790486fd7940a41cf7119500c56, type: 3}
+  minPitchVarience: 0.8
+  maxPitchVarience: 0.95
+  minVolumeVarience: 0.22
+  maxVolumeVarience: 0.24
+  maxSoundDistance: 20.3
+  isLooping: 0

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1335da8617a913b428a0a9ddbe6a66c8, type: 3}
+  m_Name: Pickup
+  m_EditorClassIdentifier: Assembly-CSharp::AudioStats
+  audioName: Picked Up Item
+  audio: {fileID: 8300000, guid: 5d7ba1f41e7348449bb8ae9b9b169488, type: 3}
+  minPitchVarience: 0.75
+  maxPitchVarience: 1
+  minVolumeVarience: 0.4
+  maxVolumeVarience: 0.4
+  maxSoundDistance: 30
+  isLooping: 0
