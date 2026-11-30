@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioStats
   audioName: Crystal Collect
   audio: {fileID: 8300000, guid: 7b790790486fd7940a41cf7119500c56, type: 3}
-  minPitchVarience: 0.8
-  maxPitchVarience: 1
-  minVolumeVarience: 0.65
-  maxVolumeVarience: 0.8
+  minPitchVarience: 0.75
+  maxPitchVarience: 0.949
+  minVolumeVarience: 0.4
+  maxVolumeVarience: 0.43
   maxSoundDistance: 20.3
   isLooping: 0

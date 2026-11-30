@@ -16,7 +16,7 @@ MonoBehaviour:
   audio: {fileID: 8300000, guid: c6d2f02a40f9802409bdeeecf541bb2c, type: 3}
   minPitchVarience: 0.85
   maxPitchVarience: 1
-  minVolumeVarience: 1
-  maxVolumeVarience: 1
-  maxSoundDistance: 10
+  minVolumeVarience: 0.7
+  maxVolumeVarience: 0.7
+  maxSoundDistance: 30
   isLooping: 0
